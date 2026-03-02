@@ -13,8 +13,20 @@ load_dotenv()
 class RAGConfig:
     # ── Paths ──────────────────────────────────────────────────────────────
     BASE_DIR         = Path(__file__).parent.parent
-    VAULT_DIR        = Path("/Users/krishiv/Downloads/Stuff")
-    DATA_DIR         = BASE_DIR / "data"          # index stays in project folder
+
+    # Both paths are driven by environment variables so the same codebase works
+    # on any machine without editing source files.  Set them in .env or export
+    # them before running.  VAULT_DIR is required; PKB_DATA_DIR is optional and
+    # defaults to <project>/data/.
+    _vault_raw = os.getenv("VAULT_DIR", "")
+    if not _vault_raw:
+        raise RuntimeError(
+            "VAULT_DIR is not set.\n"
+            "Add it to your .env file:  VAULT_DIR=/path/to/your/obsidian/vault\n"
+            "Then restart the service."
+        )
+    VAULT_DIR        = Path(_vault_raw).expanduser().resolve()
+    DATA_DIR         = Path(os.getenv("PKB_DATA_DIR", str(BASE_DIR / "data"))).expanduser().resolve()
 
     # Directories inside VAULT_DIR that should never be indexed
     VAULT_IGNORE_DIRS = {".obsidian", "attachments", "templates", "_templates", ".trash"}

@@ -1,23 +1,131 @@
-# Python
+# =============================================================
+# Hybrid Journal — .gitignore
+# =============================================================
+
+
+# ── Python ────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.pyo
-.env
+*.pyd
+*.pyw
+*.so
+*.egg
 *.egg-info/
 dist/
 build/
+wheels/
+sdist/
+MANIFEST
+pip-wheel-metadata/
+.eggs/
+
+
+# ── Virtual environments ──────────────────────────────────────
 .venv/
 venv/
+env/
+ENV/
+.python-version
 
+
+# ── Environment / secrets ─────────────────────────────────────
+# Never commit credentials or machine-specific paths.
+.env
+# .env.example is intentionally committed (no real values).
+
+
+# ── Runtime data (generated, machine-specific) ────────────────
+# The full data/ tree is excluded.  Tag and entity registries
+# are also excluded here because they embed vault file paths.
+# Run `python run_rag.py reindex` to rebuild on a new machine.
 data/
 
-.vscode/
-# Keep registries in version control (optional — remove if private)
-# data/tag_registry.json
-# data/entity_registry.json
 
-# HuggingFace model cache
+# ── SQLite WAL artefacts ──────────────────────────────────────
+# Leftover WAL / shared-memory files from an unclean shutdown.
+*.db-shm
+*.db-wal
+
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+*.log.*
+logs/
+
+
+# ── HuggingFace model cache ───────────────────────────────────
+# BGE-Large (~1.3 GB) downloads here; never commit.
 .cache/
 
-# macOS
+
+# ── Deployed / generated service files ───────────────────────
+# These are produced by install.py from the *.template sources.
+# The templates themselves (deploy/*.template) are committed.
+deploy/hybrid-journal.plist
+deploy/hybrid-journal.service
+deploy/start_service.bat
+
+
+# ── ChromaDB / vector index ───────────────────────────────────
+# Fully rebuildable with `python run_rag.py reindex`.
+chroma_db/
+
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+
+# ── macOS ─────────────────────────────────────────────────────
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+
+# ── Windows ───────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+
+# ── Linux ─────────────────────────────────────────────────────
+*~
+.nfs*
+
+
+# ── Editor / IDE ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.orig
+.project
+.classpath
+*.sublime-project
+*.sublime-workspace
+
+
+# ── Type stubs / mypy ────────────────────────────────────────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+
+
+# ── Coverage / testing ───────────────────────────────────────
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.pytest_cache/
+.tox/
+nosetests.xml
+test-results/
